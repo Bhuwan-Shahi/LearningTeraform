@@ -1,13 +1,24 @@
 terraform {
   required_providers {
     aws = {
-      source = "hashicorp/aws"
-      version = "6.22.1"
+      source  = "hashicorp/aws"
+      version = "~> 6.0"
     }
   }
-  required_version = ">= 1.2"
 }
 
+# Configure the AWS Provider
 provider "aws" {
-  # Configuration options
+  region = "us-east-1"
+}
+
+# Create a EC2 instance
+
+resource "aws_instance" "example"{
+  ami = "ami-03deb8c961063af8c" #Amazon Linux
+  instance_type = "t2.micro"
+  
+  tags={
+    Name = "ExampleInstance"
+  }
 }
